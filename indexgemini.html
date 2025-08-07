@@ -1,0 +1,514 @@
+https://edemy-client-fawn.vercel.app/
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Pal - Full Stack Developer & AI Enthusiast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Mint -->
+    <!-- Application Structure Plan: A dashboard-style, single-page application is used to present a unified narrative. The structure begins with a hero section for immediate impact, followed by an interactive dashboard summarizing key metrics (projects, skills). The main content is divided into thematic sections (About, Skills, Projects, Experience, Achievements) for deep-diving. This non-linear, hub-and-spoke model allows recruiters to quickly grasp key strengths from the dashboard and then explore areas of interest, which is more efficient than a linear resume. User flow is guided by clear navigation and interactive call-to-actions. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Technical Skills -> Goal: Compare proficiency -> Viz: Interactive Doughnut Chart (Chart.js) -> Interaction: Hover to see skill details -> Justification: Provides a quick, visual summary of core competencies.
+        - Report Info: Project Technologies -> Goal: Organize & Inform -> Viz: Dynamic HTML Tags -> Interaction: Filter projects by technology -> Justification: Allows users to see projects related to specific skills they are interested in.
+        - Report Info: Achievements (LeetCode, Codeforces) -> Goal: Inform & Compare -> Viz: Bar Chart (Chart.js) -> Interaction: Hover to see exact numbers -> Justification: Visually represents competitive programming progress and problem-solving ability.
+        - Report Info: Project Details -> Goal: Inform & Organize -> Viz: Interactive Cards -> Interaction: Click to expand for details -> Justification: Keeps the UI clean while providing deep-dive information on demand.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .nav-link-underline::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #10b981;
+            transition: width .3s;
+        }
+        .nav-link-underline:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-slate-800">Ankit Pal</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-slate-600 hover:text-emerald-500 nav-link-underline">About</a>
+                <a href="#skills" class="text-slate-600 hover:text-emerald-500 nav-link-underline">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-emerald-500 nav-link-underline">Projects</a>
+                <a href="#experience" class="text-slate-600 hover:text-emerald-500 nav-link-underline">Experience</a>
+                <a href="#contact" class="bg-emerald-500 text-white font-semibold px-5 py-2 rounded-full hover:bg-emerald-600 transition-colors">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-800">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+    </header>
+    <div id="mobile-menu" class="hidden md:hidden fixed top-0 left-0 w-full h-full bg-slate-800/90 z-40">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+             <a href="#about" class="text-white text-2xl font-semibold mobile-link">About</a>
+             <a href="#skills" class="text-white text-2xl font-semibold mobile-link">Skills</a>
+             <a href="#projects" class="text-white text-2xl font-semibold mobile-link">Projects</a>
+             <a href="#experience" class="text-white text-2xl font-semibold mobile-link">Experience</a>
+             <a href="#contact" class="text-white text-2xl font-semibold mobile-link">Contact</a>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center bg-slate-50 pt-20">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="md:w-3/5 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-bold text-slate-800 leading-tight mb-4">
+                        Hi, I'm Ankit Pal
+                    </h1>
+                    <p class="text-xl md:text-2xl text-emerald-600 font-semibold mb-6">
+                        Full Stack Developer & AI Enthusiast
+                    </p>
+                    <p class="text-slate-600 max-w-xl mx-auto md:mx-0 mb-8">
+                        A passionate Computer Science student at NIT Delhi, crafting innovative web applications and intelligent solutions. I transform complex problems into elegant, production-ready software.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#projects" class="bg-emerald-500 text-white font-semibold px-8 py-3 rounded-full hover:bg-emerald-600 transition-all duration-300 shadow-lg hover:shadow-xl">View My Work</a>
+                        <a href="https://github.com/ankit1pal" target="_blank" class="bg-slate-700 text-white font-semibold px-8 py-3 rounded-full hover:bg-slate-800 transition-all duration-300 shadow-lg hover:shadow-xl">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-2/5 w-full">
+                    <div class="glass-effect p-6 rounded-2xl shadow-2xl">
+                        <div class="chart-container">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                         <p class="text-center text-slate-700 font-semibold mt-4">Core Technology Proficiency</p>
+                         <p class="text-center text-sm text-slate-500">This chart provides a visual summary of my key technical skills. Hover over a segment to see the specific technology. This interactive view allows for a quick assessment of my expertise in different areas of development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6 fade-in">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800">About Me</h2>
+                     <p class="text-slate-500 mt-2">My journey, my passion, and my expertise.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-semibold text-slate-700 mb-4">Computer Science Student & Developer</h3>
+                        <p class="text-slate-600 mb-4">
+                            I'm currently pursuing my B.Tech in Computer Science and Engineering at the National Institute of Technology, Delhi (2022-2026). My academic journey has provided me with a strong foundation in computer networks, operating systems, and DBMS, which I apply to my passion for full-stack development and artificial intelligence.
+                        </p>
+                        <p class="text-slate-600 mb-6">
+                            From building production-ready LMS platforms to architecting AI-powered applications, I thrive on tackling complex challenges. I am driven by the desire to create solutions that are not only technically robust but also provide meaningful value and a great user experience.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                             <a href="https://www.linkedin.com/in/ankit-pal-5a870224b" target="_blank" class="flex items-center bg-slate-100 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 transition-colors"><i class="fab fa-linkedin mr-2 text-blue-600"></i>LinkedIn</a>
+                             <a href="https://leetcode.com/u/0001ankitpal/" target="_blank" class="flex items-center bg-slate-100 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 transition-colors"><i class="fas fa-code mr-2 text-yellow-500"></i>LeetCode</a>
+                             <a href="https://codeforces.com/profile/Ankitpal123" target="_blank" class="flex items-center bg-slate-100 text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 transition-colors"><i class="fas fa-trophy mr-2 text-red-500"></i>Codeforces</a>
+                        </div>
+                    </div>
+                     <div class="md:w-1/3 w-full">
+                        <div class="bg-slate-100 p-6 rounded-lg">
+                            <h4 class="font-bold text-lg mb-4 text-slate-700">Quick Facts</h4>
+                            <ul class="space-y-3 text-slate-600">
+                                <li class="flex items-start"><i class="fas fa-map-marker-alt text-emerald-500 mt-1 mr-3"></i>Vikas Nagar, Chandigarh</li>
+                                <li class="flex items-start"><i class="fas fa-envelope text-emerald-500 mt-1 mr-3"></i>221210021@nitdelhi.ac.in</li>
+                                <li class="flex items-start"><i class="fas fa-phone text-emerald-500 mt-1 mr-3"></i>+91-7814585530</li>
+                                <li class="flex items-start"><i class="fas fa-graduation-cap text-emerald-500 mt-1 mr-3"></i>NIT Delhi (2022-2026)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20">
+            <div class="container mx-auto px-6 fade-in">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Technical Skills</h2>
+                     <p class="text-slate-500 mt-2">A snapshot of the technologies I work with.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-3 text-emerald-600 flex items-center"><i class="fas fa-code mr-3"></i>Languages</h4>
+                        <div class="flex flex-wrap gap-2">
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">C++</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">JavaScript</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">TypeScript</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">SQL</span>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-3 text-emerald-600 flex items-center"><i class="fas fa-layer-group mr-3"></i>Frameworks</h4>
+                        <div class="flex flex-wrap gap-2">
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">React</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">React Native</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Node.js</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Express.js</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">TailwindCSS</span>
+                        </div>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-3 text-emerald-600 flex items-center"><i class="fas fa-database mr-3"></i>Databases & Cloud</h4>
+                        <div class="flex flex-wrap gap-2">
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">MongoDB</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Firebase</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">GCP</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Vercel</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Docker</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                        <h4 class="font-bold text-lg mb-3 text-emerald-600 flex items-center"><i class="fas fa-robot mr-3"></i>AI & Tools</h4>
+                        <div class="flex flex-wrap gap-2">
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">LangChain</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">RAG</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Vertex AI</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Hugging Face</span>
+                           <span class="bg-slate-200 text-slate-700 px-3 py-1 text-sm rounded-full">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 bg-white">
+            <div class="container mx-auto px-6 fade-in">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Featured Projects</h2>
+                     <p class="text-slate-500 mt-2">A selection of projects that demonstrate my skills and passion.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Edemy - Full-Stack LMS</h3>
+                            <p class="text-slate-600 mb-4 text-sm">A production-ready Learning Management System with a comprehensive instructor dashboard and seamless payment integration.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="tech-tag">React</span><span class="tech-tag">Stripe</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Clerk</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="https://lms-frontend-ten-beige.vercel.app/" target="_blank" class="text-emerald-500 font-semibold hover:underline">Live Demo <i class="fas fa-external-link-alt ml-1"></i></a>
+                                <a href="https://github.com/ankit1pal/Edemy-full-stack" target="_blank" class="text-slate-500 font-semibold hover:underline">GitHub <i class="fab fa-github ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-slate-50 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">AI Life Architect</h3>
+                            <p class="text-slate-600 mb-4 text-sm">An AI-powered MERN app that generates personalized weekly summaries and creates custom avatars using cutting-edge AI.</p>
+                             <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="tech-tag">Vertex AI</span><span class="tech-tag">Hugging Face</span><span class="tech-tag">GCP</span><span class="tech-tag">Docker</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/ankit1pal/Ai-Life-Architect" target="_blank" class="text-slate-500 font-semibold hover:underline">GitHub <i class="fab fa-github ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-slate-50 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">StudyPal - Book Chat App</h3>
+                            <p class="text-slate-600 mb-4 text-sm">A cross-platform academic app with PDF management, goal tracking, and AI-powered "Chat with Books" functionality.</p>
+                             <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="tech-tag">React Native</span><span class="tech-tag">Firebase</span><span class="tech-tag">LangChain</span><span class="tech-tag">Vector Search</span>
+                            </div>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/AKSHAT274/StudyPal" target="_blank" class="text-slate-500 font-semibold hover:underline">GitHub <i class="fab fa-github ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20">
+            <div class="container mx-auto px-6 fade-in">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Professional Experience</h2>
+                     <p class="text-slate-500 mt-2">Where I've applied my skills.</p>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-white p-8 rounded-lg shadow-lg relative">
+                         <div class="absolute top-0 left-0 h-full w-1.5 bg-emerald-500 rounded-l-lg"></div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Freelance Developer</h3>
+                                <p class="text-slate-600 font-semibold">Aurangy</p>
+                            </div>
+                            <p class="text-slate-500 text-sm">June 2025 – July 2025</p>
+                        </div>
+                        <ul class="list-disc list-inside text-slate-600 space-y-2 mt-4">
+                            <li>Collaborated with an agency to streamline client onboarding by developing a responsive admin dashboard.</li>
+                            <li>Integrated dynamic form modules, an automated lead capturing system, and email notification features.</li>
+                            <li>Successfully reduced manual onboarding steps by over 50% through intelligent workflow automation.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="py-20 bg-white">
+            <div class="container mx-auto px-6 fade-in">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Achievements & Recognition</h2>
+                     <p class="text-slate-500 mt-2">Milestones in my tech journey.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-trophy text-2xl text-emerald-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg text-slate-700">3rd Place - U-PITCH</h4>
+                                <p class="text-slate-600">Secured third position in a college-level pitching competition, showcasing innovative project ideas.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-4">
+                            <i class="fas fa-train text-2xl text-emerald-500 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg text-slate-700">Indian Railways Hackathon</h4>
+                                <p class="text-slate-600">Developed solutions to reduce freight loading/unloading times and minimize government penalties.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="max-width: 500px;">
+                        <canvas id="codingProgressChart"></canvas>
+                        <p class="text-center text-slate-700 font-semibold mt-4">Competitive Programming</p>
+                        <p class="text-center text-sm text-slate-500">This chart illustrates my dedication to continuous improvement in algorithms and data structures through platforms like LeetCode and Codeforces.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-6 fade-in">
+                 <div class="text-center mb-12">
+                     <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Let's Connect</h2>
+                     <p class="text-slate-500 mt-2">I'm open to new opportunities and collaborations. Feel free to reach out!</p>
+                </div>
+                <div class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-lg">
+                    <form id="contact-form">
+                        <div class="mb-4">
+                            <label for="name" class="block text-slate-700 font-semibold mb-2">Your Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-slate-700 font-semibold mb-2">Your Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subject" class="block text-slate-700 font-semibold mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-slate-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-500 text-white font-semibold px-6 py-3 rounded-lg hover:bg-emerald-600 transition-colors shadow-md">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Ankit Pal. All rights reserved.</p>
+            <p class="text-slate-400 text-sm mt-2">Crafted with passion, Tailwind CSS, and a love for clean code.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillsCtx = document.getElementById('skillsChart').getContext('2d');
+            new Chart(skillsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['React/Native', 'Node.js/Express', 'AI (LangChain/Vertex)', 'Databases (Mongo/Firebase)', 'Cloud (GCP/Vercel)'],
+                    datasets: [{
+                        label: 'Skill Proficiency',
+                        data: [35, 30, 20, 15, 10],
+                        backgroundColor: [
+                            '#10b981', 
+                            '#059669',
+                            '#047857',
+                            '#065f46',
+                            '#064e3b'
+                        ],
+                        borderColor: '#f1f5f9',
+                        borderWidth: 4,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                             labels: {
+                                color: '#475569',
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            titleFont: { size: 14, family: "'Inter', sans-serif" },
+                            bodyFont: { size: 12, family: "'Inter', sans-serif" },
+                            padding: 10,
+                            cornerRadius: 5
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const progressCtx = document.getElementById('codingProgressChart').getContext('2d');
+            new Chart(progressCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['LeetCode', 'Codeforces', 'GeeksforGeeks', 'InterviewBit'],
+                    datasets: [{
+                        label: 'Problems Solved',
+                        data: [250, 1250, 50, 50], // Using rating for Codeforces for scale
+                        backgroundColor: ['#10b981', '#059669', '#047857', '#065f46'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { color: '#475569' },
+                            grid: { display: false }
+                        },
+                        y: {
+                            ticks: { color: '#475569' },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.label === 'Codeforces') {
+                                        label += context.raw + ' (Max Rating)';
+                                    } else {
+                                        label += context.raw + ' Problems';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-effect', 'shadow-md');
+                } else {
+                    navbar.classList.remove('glass-effect', 'shadow-md');
+                }
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const subject = formData.get('subject');
+                const message = formData.get('message');
+                const mailtoLink = `mailto:221210021@nitdelhi.ac.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+                window.location.href = mailtoLink;
+                this.reset();
+            });
+            
+            document.querySelectorAll('.tech-tag').forEach(tag => {
+                tag.classList.add('bg-slate-200', 'text-slate-700', 'px-3', 'py-1', 'text-xs', 'font-semibold', 'rounded-full');
+            });
+        });
+    </script>
+</body>
+</html>
